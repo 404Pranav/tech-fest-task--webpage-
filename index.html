@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Embark on a multi-layered parallax journey into deep space. Experience stellar nebulae, asteroid fields, event horizons, and new worlds.">
+    <title>Cosmic Voyage | A Parallax Adventure</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Starfield Layers -->
+    <div id="star-layer-1" class="star-layer"></div>
+    <div id="star-layer-2" class="star-layer"></div>
+    <div id="star-layer-3" class="star-layer"></div>
+
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <a href="#hero" class="nav-logo">
+            <svg class="logo-icon" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="40" stroke="url(#logoGlow)" stroke-width="4" fill="none" />
+                <path d="M30 65 L50 25 L70 65 L50 50 Z" fill="url(#logoGlow)" />
+                <defs>
+                    <linearGradient id="logoGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#00f3ff" />
+                        <stop offset="100%" stop-color="#ff007f" />
+                    </linearGradient>
+                </defs>
+            </svg>
+            <span>STELLARIS</span>
+        </a>
+        <nav class="nav-menu">
+            <a href="#hero" class="nav-link active" data-depth="orbit">01 Orbit</a>
+            <a href="#nebula" class="nav-link" data-depth="nursery">02 Nebula</a>
+            <a href="#asteroids" class="nav-link" data-depth="belt">03 Asteroids</a>
+            <a href="#horizon" class="nav-link" data-depth="abyss">04 Horizon</a>
+            <a href="#exoplanet" class="nav-link" data-depth="landing">05 Landing</a>
+        </nav>
+        <button class="nav-cta" onclick="document.getElementById('mission-form').scrollIntoView({behavior: 'smooth'})">Log Voyage</button>
+    </header>
+
+    <!-- Vertical Depth Indicator -->
+    <div class="depth-gauge">
+        <div class="depth-track">
+            <div class="depth-fill"></div>
+        </div>
+        <div class="gauge-details">
+            <span class="gauge-label">SECTOR COMPLETED</span>
+            <span class="gauge-value" id="current-depth">0%</span>
+            <span class="gauge-sector" id="current-sector">L.E.O. ORBIT</span>
+        </div>
+    </div>
+
+    <!-- MAIN SCROLL CONTAINER -->
+    <main id="scroll-container">
+
+        <!-- 1. HERO SECTION -->
+        <section id="hero" class="scroll-section hero-section">
+            <!-- Parallax background elements -->
+            <div class="parallax-bg nebula-glow" data-parallax-y="-0.2"></div>
+            
+            <div class="hero-content">
+                <h5 class="hero-subtitle parallax-el" data-parallax-y="-0.05">MISSION STATUS: INITIATING LAUNCH</h5>
+                <h1 class="hero-title parallax-el" data-parallax-y="0.1" data-parallax-scale="0.95">
+                    COSMIC<br><span class="highlight">VOYAGE</span>
+                </h1>
+                <p class="hero-description parallax-el" data-parallax-y="0.15">
+                    A hyper-smooth multi-dimensional parallax exploration. Scroll down to break orbit and descend into the deep.
+                </p>
+                <div class="scroll-indicator parallax-el" data-parallax-y="0.25">
+                    <span class="scroll-text">SCROLL TO ASCEND</span>
+                    <div class="mouse-icon">
+                        <div class="mouse-wheel"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Parallax layers (Gas Giant behind astronaut, astronaut in foreground) -->
+            <div class="planet-container parallax-el" data-parallax-y="-0.3" data-parallax-x="0.05" data-parallax-scale="1.05">
+                <div class="planet-glow"></div>
+                <img src="assets/gas_giant.png" alt="Gas Giant Planet" class="parallax-image gas-giant-img">
+            </div>
+
+            <div class="astronaut-container parallax-el" data-parallax-y="0.4" data-parallax-x="-0.15" data-parallax-rotate="20">
+                <div class="astronaut-glow"></div>
+                <img src="assets/astronaut.png" alt="Floating Astronaut" class="parallax-image astronaut-img">
+            </div>
+        </section>
+
+        <!-- 2. COSMIC NURSERY (NEBULA) SECTION -->
+        <section id="nebula" class="scroll-section nebula-section">
+            <div class="parallax-bg nebula-gas" data-parallax-y="-0.15"></div>
+            
+            <!-- Interactive dust canvas background -->
+            <canvas id="nebula-canvas" class="interactive-canvas"></canvas>
+
+            <div class="section-container">
+                <div class="parallax-el floating-element crystal-1" data-parallax-y="-0.25" data-parallax-rotate="-30"></div>
+                <div class="parallax-el floating-element crystal-2" data-parallax-y="-0.4" data-parallax-rotate="45"></div>
+
+                <div class="grid-content">
+                    <div class="card glassmorphic parallax-el" data-parallax-y="0.15">
+                        <div class="card-glow"></div>
+                        <span class="card-badge">THE NEBULA</span>
+                        <h2>Cosmic Glass Nursery</h2>
+                        <p>
+                            Enter stellar nursery Sector 7-G. High density carbon gas clouds emit vibrant electromagnetic frequencies, glowing in hues of hot magenta and cyan. Hover over this section to scatter the cosmic dust field.
+                        </p>
+                        <ul class="spec-list">
+                            <li><strong>Density:</strong> 1.4 × 10⁻¹⁹ g/cm³</li>
+                            <li><strong>Temp:</strong> 10,000 Kelvins</li>
+                            <li><strong>Composition:</strong> H, He, Carbon Crystals</li>
+                        </ul>
+                    </div>
+
+                    <div class="card glassmorphic parallax-el content-right" data-parallax-y="-0.1">
+                        <div class="card-glow"></div>
+                        <span class="card-badge">TELEMETRY</span>
+                        <h2>Luminous Resonance</h2>
+                        <p>
+                            As cosmic winds sweep through the nebula, star seeds gather density. The parallax effects reflect the light bending through high-temperature gaseous zones.
+                        </p>
+                        <div class="telemetry-bar">
+                            <span class="telemetry-label">Gaseous Resonance</span>
+                            <div class="bar-track"><div class="bar-fill" style="width: 82%;"></div></div>
+                        </div>
+                        <div class="telemetry-bar">
+                            <span class="telemetry-label">Radiation Density</span>
+                            <div class="bar-track"><div class="bar-fill" style="width: 65%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ASTEROID FIELD (3D DEPTH) SECTION -->
+        <section id="asteroids" class="scroll-section asteroids-section">
+            <div class="section-container">
+                
+                <!-- Foreground / Background Asteroids for visual layered depth -->
+                <!-- Background (moves slower, blurred less) -->
+                <div class="parallax-el asteroid bg-ast-1" data-parallax-y="-0.3" data-parallax-x="0.1" data-parallax-rotate="60"></div>
+                <div class="parallax-el asteroid bg-ast-2" data-parallax-y="-0.4" data-parallax-x="-0.12" data-parallax-rotate="-80"></div>
+                <!-- Midground -->
+                <div class="parallax-el asteroid mid-ast-1" data-parallax-y="-0.05" data-parallax-x="0.15" data-parallax-rotate="45"></div>
+                
+                <div class="grid-content single-center">
+                    <div class="card glassmorphic main-card parallax-el" data-parallax-y="0.1">
+                        <div class="card-glow red-glow"></div>
+                        <span class="card-badge alert">HAZARD SECTOR</span>
+                        <h2>Asteroid Belt Descent</h2>
+                        <p>
+                            Maneuver through high density orbital debris. Elements in this corridor scroll at contrasting speeds, layered around this telemetry station to visualize parallax depth. Watch for massive fragments floating across the sensors.
+                        </p>
+                        <div class="radar-display">
+                            <div class="radar-sweep"></div>
+                            <div class="radar-blip p1"></div>
+                            <div class="radar-blip p2"></div>
+                            <div class="radar-blip p3"></div>
+                            <div class="radar-grid"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Foreground (moves faster, blurred heavily, overlaps elements) -->
+                <div class="parallax-el asteroid fg-ast-1" data-parallax-y="0.35" data-parallax-x="-0.2" data-parallax-rotate="-120"></div>
+                <div class="parallax-el asteroid fg-ast-2" data-parallax-y="0.45" data-parallax-x="0.25" data-parallax-rotate="90"></div>
+                <div class="parallax-el asteroid fg-ast-3" data-parallax-y="0.55" data-parallax-x="-0.08" data-parallax-rotate="180"></div>
+            </div>
+        </section>
+
+        <!-- 4. EVENT HORIZON (VORTEX) SECTION -->
+        <section id="horizon" class="scroll-section horizon-section">
+            <!-- Rotating gravitational lensing ring -->
+            <div class="vortex-container">
+                <div class="vortex-core"></div>
+                <div class="vortex-ring ring-1"></div>
+                <div class="vortex-ring ring-2"></div>
+                <div class="vortex-ring ring-3"></div>
+            </div>
+
+            <div class="section-container">
+                <div class="grid-content">
+                    <div class="card glassmorphic warning-panel parallax-el" data-parallax-y="0.2" data-parallax-scale="0.95">
+                        <div class="card-glow yellow-glow"></div>
+                        <span class="card-badge warning">WARNING: SINGULARITY APEX</span>
+                        <h2>Event Horizon</h2>
+                        <p>
+                            Approaching black-hole singularity. Gravitational fields warp spacial coordinates. Light is redshifting. Scroll velocity controls the rotation speed of the orbital accretion disk.
+                        </p>
+                        
+                        <div class="horizon-alert">
+                            <div class="pulse-indicator"></div>
+                            <span>SPACETIME DISTORTION: CRITICAL</span>
+                        </div>
+                        
+                        <div class="system-stats">
+                            <div class="stat-box">
+                                <span class="stat-val" id="time-dilation">1.00x</span>
+                                <span class="stat-lbl">Time Dilation</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-val" id="grav-force">0.9 G</span>
+                                <span class="stat-lbl">Tidal Force</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-val" id="escape-vel">29.8</span>
+                                <span class="stat-lbl">Escape (m/s)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. EXO-GENESIS (LANDING) SECTION -->
+        <section id="exoplanet" class="scroll-section exoplanet-section">
+            <!-- Exoplanet details image -->
+            <div class="landscape-container parallax-el" data-parallax-y="-0.2" data-parallax-scale="1.05">
+                <img src="assets/exoplanet.png" alt="Exoplanet Landscape" class="parallax-image exoplanet-img">
+            </div>
+
+            <div class="section-container">
+                <div class="grid-content split-grid">
+                    
+                    <!-- Stats Card -->
+                    <div class="card glassmorphic landing-stats parallax-el" data-parallax-y="0.1">
+                        <div class="card-glow cyan-glow"></div>
+                        <span class="card-badge success">ORBIT ACQUIRED</span>
+                        <h2>New World Logged</h2>
+                        <p>
+                            Descended to planet Exo-Genesis. Systems scanning atmospheric content and surface composition.
+                        </p>
+                        
+                        <div class="telemetry-dials">
+                            <div class="dial-container">
+                                <svg class="dial" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="40" class="dial-bg" />
+                                    <circle cx="50" cy="50" r="40" class="dial-progress" stroke-dasharray="251.2" stroke-dashoffset="62.8" />
+                                </svg>
+                                <span class="dial-text">88 / Hab</span>
+                            </div>
+                            <div class="dial-container">
+                                <svg class="dial" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="40" class="dial-bg" />
+                                    <circle cx="50" cy="50" r="40" class="dial-progress secondary" stroke-dasharray="251.2" stroke-dashoffset="100.5" />
+                                </svg>
+                                <span class="dial-text">O₂ / 24%</span>
+                            </div>
+                            <div class="dial-container">
+                                <svg class="dial" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="40" class="dial-bg" />
+                                    <circle cx="50" cy="50" r="40" class="dial-progress tertiary" stroke-dasharray="251.2" stroke-dashoffset="138.1" />
+                                </svg>
+                                <span class="dial-text">1.1 / Grav</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form Card -->
+                    <div class="card glassmorphic form-card parallax-el" id="mission-form-container" data-parallax-y="0.05">
+                        <div class="card-glow"></div>
+                        <h2>Log Your Voyage</h2>
+                        <p>Join the stellar registry of pilots who have completed the deep space parallax corridor.</p>
+                        <form id="mission-form" onsubmit="event.preventDefault(); handleFormSubmit();">
+                            <div class="input-group">
+                                <input type="text" id="pilot-name" required placeholder=" ">
+                                <label for="pilot-name">Pilot Designation Code</label>
+                            </div>
+                            <div class="input-group">
+                                <input type="email" id="pilot-email" required placeholder=" ">
+                                <label for="pilot-email">Vessel Comm Address</label>
+                            </div>
+                            <div class="input-group">
+                                <select id="vessel-class" required>
+                                    <option value="" disabled selected hidden></option>
+                                    <option value="scout">Ranger Class Scout</option>
+                                    <option value="cruiser">Dreadnought Cruiser</option>
+                                    <option value="miner">Vanguard Mining Tug</option>
+                                </select>
+                                <label for="vessel-class" class="select-label">Select Vessel Type</label>
+                            </div>
+                            <button type="submit" class="submit-btn">
+                                <span>INITIALIZE LOGGING</span>
+                                <svg class="btn-arrow" viewBox="0 0 24 24">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                                </svg>
+                            </button>
+                        </form>
+                        
+                        <!-- Success UI -->
+                        <div class="success-screen hidden" id="success-screen">
+                            <div class="success-icon">
+                                <svg viewBox="0 0 24 24" width="48" height="48">
+                                    <polyline points="20 6 9 17 4 12" stroke="#00f3ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                                </svg>
+                            </div>
+                            <h3>Voyage Logged Successfully</h3>
+                            <p id="success-msg">Welcome to the registry, Pilot.</p>
+                            <button class="reset-btn" onclick="resetForm()">Log Another Entry</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <footer class="footer">
+                <p>&copy; 2026 STELLARIS INC. SYSTEM BOUND VOYAGES. ALL TELEMETRY LOGGED.</p>
+            </footer>
+        </section>
+    </main>
+
+    <!-- Main JavaScript Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
